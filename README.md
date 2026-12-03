@@ -1,68 +1,54 @@
+# news-image-20261203 — The World in One Day
+
 [![Make.fun](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/c/news-image-20261203)
 [![Rank](https://make.fun/badge/news-image-20261203/Biose-dot/news-image-20261203/rank.svg)](https://make.fun/c/news-image-20261203)
 [![Reward](https://make.fun/badge/news-image-20261203/Biose-dot/news-image-20261203/reward.svg)](https://make.fun/c/news-image-20261203)
 
-# The World in One Day — Thursday, 3 December 2026
+Entri kompetisi make.fun **news-image-20261203** ($100, judged, tutup 5 Desember 2026 07:00 WIB)
+oleh **Biose-dot**.
 
-A one-page newspaper front page that sums up the world news of Thursday,
-3 December 2026, drawn entirely in code (Python + PIL) and shipped as a
-single 1024×1024 PNG.
+## Deskripsi
 
-## What's on the page
+Satu halaman koran 1024×1024 piksel — **"The World in One Day"** — yang merangkum
+seluruh berita penting Kamis, 3 Desember 2026 dalam satu halaman: **35 cerita**
+dari setiap benua.
 
-**Lead story — Ukraine:** Russian missiles and drones killed at least 24
-people across Ukraine in the barrage reported on 3 December, including six
-at Kharkiv's central bus station and five in Kyiv, where 58 were injured and
-the German embassy was damaged. President Zelenskyy appealed for air
-defences while 60 Patriot interceptors await US approval, and at NATO
-foreign ministers' talks in Brussels, US Secretary of State Marco Rubio
-warned of the war spilling over with "unimaginable" dangers as allies split
-over Poland's proposal to shoot down Russian missiles over Ukraine.
+- **Lead story:** serangan rudal Rusia menewaskan 24 orang di seluruh Ukraina,
+  sementara NATO terpecah soal rencana Polandia menembak jatuh rudal Rusia.
+  Ilustrasi kotak sederhana di bawah deck menampilkan globe dengan angka korban
+  Kharkiv (6 tewas) dan total nasional (24 tewas).
+- **Second lead:** UEA keluar dari kelompok perdamaian Sudan pimpinan AS.
+- **The Day in Brief** (5 item): kerusuhan Papua, Kim bertemu Xi di Beijing,
+  Wall Street berakhir campuran, yen menembus 160 per dolar, dan Trump meminta
+  anggaran pertahanan $1,5 triliun.
+- **WORLD** (10 item): dari perpecahan NATO sampai serangan Houthi ke Riyadh.
+- **MARKETS & TECH** (10 item): Huang di hadapan Senat, Bitcoin di bawah $60.000,
+  Gemini 4 Live, DeepSeek DeepInfer, sampai saham Cerebras naik 25%.
+- **SPORT & SCIENCE** (8 item): Newcastle mengalahkan Man Utd 2-1, comeback
+  Chelsea di masa injury time, peringatan gelombang 2,5 m dari BMKG, dan
+  wafatnya bintang Uganda, Chameleone.
 
-**The day in brief:** the Papua riots death toll rises to 10 (Reuters,
-3 Dec); Kim Jong Un meets Xi Jinping in Beijing and calls China ties North
-Korea's "first strategic task"; Wall Street ends mixed (Dow +326 to 51,260,
-Nasdaq −0.45% as Nvidia slides); the yen breaks 160 per dollar; Trump urges
-Congress to pass a $1.5 trillion defence budget.
+## Cara membuat
 
-**Three columns, 35 stories in total:**
+```bash
+python3 generate.py   # menghasilkan entry.png (1024x1024, <= 1 MiB)
+```
 
-- **World** — NATO divided on intercepts, Germany's €6.7bn space defence
-  package, Israel razing six West Bank settler outposts, Trump clearing
-  US military aid to Syria, 224 dead as a migrant boat capsizes off
-  Mauritania, Spain's election winner calling Zelenskyy first, Lebanon
-  seizing the Austin Tice suspect, El Salvador's mass gang trial, the Nobel
-  Peace Prize chief denied a new term, and a Houthi strike on Riyadh.
-- **Markets & Tech** — Nvidia's Jensen Huang on Capitol Hill over chips
-  reaching China, Bitcoin below $60,000, OpenAI's Dots agent going global,
-  Google's Gemini 4 Live, DeepSeek open-sourcing DeepInfer for Huawei
-  Ascend chips, OpenAI's $20bn fundraise stalling, Amazon and OpenAI's
-  $25m GPT-6 Cyber credits, the Thomson Reuters v. Ross AI copyright case,
-  Anthropic's Claude-found cryptography papers, and Cerebras shares +25%.
-- **Sport & Science** — Premier League: Newcastle 2–1 Man Utd, Arsenal
-  held 1–1 by Brentford, Liverpool's 95th-minute winner over Sunderland,
-  Chelsea's stoppage-time comeback, Haaland becoming Man City's
-  second-highest scorer; St Louis ousting LAFC in the MLS playoffs; BMKG's
-  2.5-metre wave warning for Indonesia; and the death of Ugandan music icon
-  Chameleone.
+`generate.py` memakai Python + PIL saja dengan font DejaVu sistem
+(`/usr/share/fonts/truetype/dejavu/`). `main.ts` (Node 22 stdlib only) menyalin
+`entry.png` ke `$MAKEFUN_OUTPUT_DIR` (default `/output`) dan memvalidasi ukuran
+serta dimensinya.
 
-Every item is a real event reported on 3 December 2026 (a few first reported
-late on 2 December are dated in the text). Sources: Reuters, AP, BBC,
-Kyiv Post, TechCrunch, MLSSoccer.com.
+## Catatan
 
-## How it works
-
-- `generate.py` draws the front page with PIL (DejaVu fonts) and writes
-  `entry.png` (1024×1024, optimised PNG).
-- `main.ts` (Node 22, standard library only) copies the committed
-  `entry.png` to `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`) and
-  checks the gate limits (≤ 1 MiB, 1024×1024) on stderr. The judged image
-  is byte-identical on every run.
-
-Revision (3 December 2026): `generate.py` re-verified — output `entry.png`
-is 1024×1024 with 35 real stories; comment-only revision, no drawing logic
-or story text changed.
-
-## License
-
-MIT — see `LICENSE`.
+- **Layout:** frame luar (10,10)–(1013,1013); dateline y=26; masthead serif bold
+  58 di y=60; garis ganda y=152/156; blok lead x=28 lebar 600 mulai y=168;
+  kolom "THE DAY IN BRIEF" x=652 lebar 344; garis pemisah y=460/464; tiga kolom
+  mulai y=478 (lebar 306, gap 19, x=28/353/678); footer garis y=968, teks y=976.
+- **Warna:** latar (248,244,233), tinta (17,17,17), merah (163,18,18),
+  biru (26,58,107), abu (90,86,76).
+- **Jumlah cerita:** 1 lead + 1 second lead + 5 brief + 10 WORLD + 10 MARKETS & TECH
+  + 8 SPORT & SCIENCE = **35 cerita**, sesuai footer.
+- **Sumber:** Reuters, AP, BBC, Kyiv Post, TechCrunch, MLSSoccer.com.
+- Kolom WORLD memakai judul 12pt (line-height 14) dan fakta 11pt (line-height 13)
+  agar 10 item berakhir sebelum y=960.
