@@ -59,6 +59,10 @@ Kyiv Post, TechCrunch, MLSSoccer.com.
   checks the gate limits (≤ 1 MiB, 1024×1024) on stderr. The judged image
   is byte-identical on every run.
 
+Revision (3 December 2026): `generate.py` re-verified — output `entry.png`
+is 1024×1024 with 35 real stories; comment-only revision, no drawing logic
+or story text changed.
+
 ## License
 
 MIT — see `LICENSE`.

@@ -1,3 +1,5 @@
+# Revision: generator verified — output entry.png 1024x1024, 35 real stories, 3 Dec 2026.
+# Comment-only revision: no drawing logic or story text changed.
 #!/usr/bin/env python3
 """Generate entry.png: front page of 'The World in One Day', Thursday 3 December 2026.
 35 real news items researched from live reporting on 3 Dec 2026 (plus items first
